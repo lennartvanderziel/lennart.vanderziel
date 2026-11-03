@@ -1,6 +1,6 @@
 "use client";
 import Link from "next/link";
-import { ACCENT, ACCENT_TEXT, ACCENT_TINT, BORDER, CARD, FAINT, MUTED, RED, SIDEBAR_W } from "../theme";
+import { ACCENT, ACCENT_TEXT, ACCENT_TINT, BORDER, CARD, FAINT, INK, MUTED, RED, SIDEBAR_W } from "../theme";
 
 export type View =
   | "dashboard"
@@ -111,7 +111,7 @@ export function Sidebar({
           S
         </span>
         <span style={{ lineHeight: 1.25, minWidth: 0 }}>
-          <span style={{ display: "block", fontSize: 14, fontWeight: 800, color: "#fff" }}>Shoulder 2 Shoulder</span>
+          <span style={{ display: "block", fontSize: 14, fontWeight: 800, color: INK }}>Shoulder 2 Shoulder</span>
           <span
             style={{
               display: "block",
@@ -164,7 +164,7 @@ export function Sidebar({
                     padding: "9px 11px",
                     fontSize: 13.5,
                     fontWeight: active ? 700 : 600,
-                    color: active ? "#fff" : MUTED,
+                    color: active ? ACCENT_TEXT : MUTED,
                     cursor: "pointer",
                     fontFamily: "inherit",
                     textAlign: "left",
@@ -179,8 +179,8 @@ export function Sidebar({
                       style={{
                         fontSize: 10.5,
                         fontWeight: 800,
-                        color: active ? "#fff" : MUTED,
-                        background: active ? "rgba(139,92,246,0.28)" : "rgba(255,255,255,0.06)",
+                        color: active ? ACCENT_TEXT : MUTED,
+                        background: active ? "rgba(139,92,246,0.22)" : "rgba(20,20,40,0.06)",
                         borderRadius: 100,
                         padding: "2px 7px",
                         flexShrink: 0,
@@ -216,7 +216,7 @@ export function Sidebar({
             L
           </span>
           <span style={{ lineHeight: 1.2, minWidth: 0 }}>
-            <span style={{ display: "block", fontSize: 13, fontWeight: 700, color: "#fff" }}>Lennart van der Ziel</span>
+            <span style={{ display: "block", fontSize: 13, fontWeight: 700, color: INK }}>Lennart van der Ziel</span>
             <span style={{ display: "block", fontSize: 11, color: FAINT }}>Owner</span>
           </span>
         </div>

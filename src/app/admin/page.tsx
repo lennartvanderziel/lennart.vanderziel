@@ -43,7 +43,7 @@ export default function Admin() {
       className="os-shell"
       style={{
         minHeight: "100vh",
-        background: `radial-gradient(1100px 600px at 78% -8%, rgba(99,102,241,0.10), transparent 60%), ${PAGE}`,
+        background: `${PAGE}`,
         color: INK,
         fontFamily: "var(--font-sans), sans-serif",
         display: "flex",

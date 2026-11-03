@@ -50,7 +50,7 @@ export function Pipeline({ crm }: { crm: Crm }) {
       {/* Header */}
       <header style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start", gap: 16, flexWrap: "wrap", marginBottom: 20 }}>
         <div>
-          <h1 style={{ fontSize: 30, fontWeight: 800, color: "#fff", letterSpacing: "-0.025em", margin: 0 }}>Leads</h1>
+          <h1 style={{ fontSize: 30, fontWeight: 800, color: INK, letterSpacing: "-0.025em", margin: 0 }}>Leads</h1>
           <p style={{ margin: "6px 0 0", fontSize: 13.5, color: MUTED }}>
             {activeCount} active in pipeline · {visible.length} contacts
           </p>
@@ -66,7 +66,7 @@ export function Pipeline({ crm }: { crm: Crm }) {
         {([["pipeline", "Pipeline"], ["table", "Table"], ["insights", "Insights"]] as const).map(([id, label]) => {
           const on = tab === id;
           return (
-            <button key={id} onClick={() => setTab(id)} style={{ background: "transparent", border: "none", borderBottom: on ? `2px solid ${ACCENT}` : "2px solid transparent", color: on ? "#fff" : MUTED, fontWeight: on ? 800 : 600, fontSize: 13.5, padding: "9px 14px", cursor: "pointer", fontFamily: "inherit", marginBottom: -1 }}>
+            <button key={id} onClick={() => setTab(id)} style={{ background: "transparent", border: "none", borderBottom: on ? `2px solid ${ACCENT}` : "2px solid transparent", color: on ? INK : MUTED, fontWeight: on ? 800 : 600, fontSize: 13.5, padding: "9px 14px", cursor: "pointer", fontFamily: "inherit", marginBottom: -1 }}>
               {label}
             </button>
           );
@@ -79,7 +79,7 @@ export function Pipeline({ crm }: { crm: Crm }) {
           {[{ id: "all", label: "All" }, ...SEGMENTS.map((s) => ({ id: s.id, label: s.short }))].map((t) => {
             const active = seg === t.id;
             return (
-              <button key={t.id} onClick={() => setSeg(t.id)} style={{ border: `1px solid ${active ? "rgba(139,92,246,0.5)" : LINE}`, background: active ? "rgba(139,92,246,0.16)" : "transparent", color: active ? "#fff" : MUTED, fontWeight: active ? 800 : 600, fontSize: 12.5, padding: "7px 14px", borderRadius: 100, cursor: "pointer", fontFamily: "inherit" }}>
+              <button key={t.id} onClick={() => setSeg(t.id)} style={{ border: `1px solid ${active ? "rgba(139,92,246,0.5)" : LINE}`, background: active ? "rgba(139,92,246,0.16)" : "transparent", color: active ? INK : MUTED, fontWeight: active ? 800 : 600, fontSize: 12.5, padding: "7px 14px", borderRadius: 100, cursor: "pointer", fontFamily: "inherit" }}>
                 {t.label}{segCounts[t.id] !== undefined ? ` · ${segCounts[t.id]}` : ""}
               </button>
             );
@@ -133,12 +133,12 @@ function LeadCard({ lead, now, onOpen }: { lead: Lead; now: number; onOpen: () =
   return (
     <article
       onClick={onOpen}
-      style={{ background: CARD, border: BORDER, borderRadius: 14, padding: "13px 14px", cursor: "pointer", boxShadow: "0 1px 2px rgba(0,0,0,0.3)", borderLeft: `3px solid ${leadStatusConfig[lead.status].color}` }}
+      style={{ background: CARD, border: BORDER, borderRadius: 14, padding: "13px 14px", cursor: "pointer", boxShadow: "0 1px 2px rgba(20,20,40,0.08)", borderLeft: `3px solid ${leadStatusConfig[lead.status].color}` }}
     >
       <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
         <span style={{ width: 34, height: 34, borderRadius: 10, background: `${meta.color}26`, color: meta.color, display: "grid", placeItems: "center", fontSize: 12.5, fontWeight: 800, flexShrink: 0 }}>{initials || "?"}</span>
         <div style={{ minWidth: 0, flex: 1 }}>
-          <div style={{ fontSize: 13.5, fontWeight: 700, color: "#fff", whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>{lead.name}</div>
+          <div style={{ fontSize: 13.5, fontWeight: 700, color: INK, whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>{lead.name}</div>
           <div style={{ fontSize: 11.5, color: MUTED, whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>{lead.role || lead.business || meta.label}</div>
         </div>
       </div>
@@ -198,7 +198,7 @@ function LeadTable({ rows, now, onOpen }: { rows: Lead[]; now: number; onOpen: (
             <span style={{ display: "flex", alignItems: "center", gap: 10, minWidth: 0 }}>
               <span style={{ width: 28, height: 28, borderRadius: 8, background: `${meta.color}26`, color: meta.color, display: "grid", placeItems: "center", fontSize: 11, fontWeight: 800, flexShrink: 0 }}>{initials || "?"}</span>
               <span style={{ minWidth: 0 }}>
-                <span style={{ display: "block", fontSize: 13, fontWeight: 700, color: "#fff", ...ellip }}>{l.name}</span>
+                <span style={{ display: "block", fontSize: 13, fontWeight: 700, color: INK, ...ellip }}>{l.name}</span>
                 <span style={{ display: "block", fontSize: 11, color: FAINT, ...ellip }}>{l.role || l.business || meta.label}</span>
               </span>
             </span>
@@ -240,7 +240,7 @@ function Insights({ rows }: { rows: Lead[] }) {
       </div>
       <div style={{ display: "grid", gridTemplateColumns: "1.4fr 1fr", gap: 18 }}>
         <div style={{ background: CARD, border: BORDER, borderRadius: 16, padding: "22px 24px" }}>
-          <div style={{ fontSize: 15, fontWeight: 800, color: "#fff", marginBottom: 16 }}>By stage</div>
+          <div style={{ fontSize: 15, fontWeight: 800, color: INK, marginBottom: 16 }}>By stage</div>
           {byStage.map(({ s, n }) => {
             const cfg = leadStatusConfig[s];
             return (
@@ -255,7 +255,7 @@ function Insights({ rows }: { rows: Lead[] }) {
           })}
         </div>
         <div style={{ background: CARD, border: BORDER, borderRadius: 16, padding: "22px 24px" }}>
-          <div style={{ fontSize: 15, fontWeight: 800, color: "#fff", marginBottom: 16 }}>By segment</div>
+          <div style={{ fontSize: 15, fontWeight: 800, color: INK, marginBottom: 16 }}>By segment</div>
           {bySeg.map(({ s, n }) => (
             <div key={s.id} style={{ display: "flex", alignItems: "center", justifyContent: "space-between", padding: "10px 0", borderBottom: BORDER }}>
               <span style={{ display: "flex", alignItems: "center", gap: 9, fontSize: 13, color: INK }}>

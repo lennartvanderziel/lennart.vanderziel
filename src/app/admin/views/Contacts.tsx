@@ -63,7 +63,7 @@ export function Contacts({ crm }: { crm: Crm }) {
     <>
       <header style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start", gap: 16, flexWrap: "wrap", marginBottom: 20 }}>
         <div>
-          <h1 style={{ fontSize: 30, fontWeight: 800, color: "#fff", letterSpacing: "-0.025em", margin: 0 }}>Contacts</h1>
+          <h1 style={{ fontSize: 30, fontWeight: 800, color: INK, letterSpacing: "-0.025em", margin: 0 }}>Contacts</h1>
           <p style={{ margin: "6px 0 0", fontSize: 13.5, color: MUTED }}>Everyone you know · {leads.length} people</p>
         </div>
         <div style={{ display: "flex", gap: 8 }}>
@@ -77,7 +77,7 @@ export function Contacts({ crm }: { crm: Crm }) {
         {TYPES.map((t) => {
           const on = type === t.id;
           return (
-            <button key={t.id} onClick={() => setType(t.id)} style={{ border: `1px solid ${on ? "rgba(139,92,246,0.5)" : LINE}`, background: on ? "rgba(139,92,246,0.16)" : "transparent", color: on ? "#fff" : MUTED, fontWeight: on ? 800 : 600, fontSize: 12.5, padding: "7px 14px", borderRadius: 100, cursor: "pointer", fontFamily: "inherit" }}>
+            <button key={t.id} onClick={() => setType(t.id)} style={{ border: `1px solid ${on ? "rgba(139,92,246,0.5)" : LINE}`, background: on ? "rgba(139,92,246,0.16)" : "transparent", color: on ? INK : MUTED, fontWeight: on ? 800 : 600, fontSize: 12.5, padding: "7px 14px", borderRadius: 100, cursor: "pointer", fontFamily: "inherit" }}>
               {t.label} · {typeCounts[t.id] ?? 0}
             </button>
           );
@@ -90,7 +90,7 @@ export function Contacts({ crm }: { crm: Crm }) {
           {[{ id: "all", label: "All segments" }, ...SEGMENTS.map((s) => ({ id: s.id, label: s.short }))].map((s) => {
             const on = seg === s.id;
             return (
-              <button key={s.id} onClick={() => setSeg(s.id)} style={{ border: BORDER, background: on ? FILL : "transparent", color: on ? "#fff" : FAINT, fontWeight: 600, fontSize: 12, padding: "6px 12px", borderRadius: 8, cursor: "pointer", fontFamily: "inherit" }}>
+              <button key={s.id} onClick={() => setSeg(s.id)} style={{ border: BORDER, background: on ? FILL : "transparent", color: on ? INK : FAINT, fontWeight: 600, fontSize: 12, padding: "6px 12px", borderRadius: 8, cursor: "pointer", fontFamily: "inherit" }}>
                 {s.label}
               </button>
             );
@@ -119,7 +119,7 @@ export function Contacts({ crm }: { crm: Crm }) {
               <span style={{ display: "flex", alignItems: "center", gap: 10, minWidth: 0 }}>
                 <span style={{ width: 30, height: 30, borderRadius: 8, background: `${meta.color}26`, color: meta.color, display: "grid", placeItems: "center", fontSize: 11, fontWeight: 800, flexShrink: 0 }}>{initials || "?"}</span>
                 <span style={{ minWidth: 0 }}>
-                  <span style={{ display: "block", fontSize: 13, fontWeight: 700, color: "#fff", ...ellip }}>{l.name}</span>
+                  <span style={{ display: "block", fontSize: 13, fontWeight: 700, color: INK, ...ellip }}>{l.name}</span>
                   <span style={{ display: "block", fontSize: 11, color: FAINT, ...ellip }}>{l.role || l.business || meta.label}</span>
                 </span>
               </span>

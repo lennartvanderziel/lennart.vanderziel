@@ -64,7 +64,7 @@ export function ContactCard({
 
   return (
     <>
-      <div onClick={onClose} style={{ position: "fixed", inset: 0, background: "rgba(4,4,9,0.55)", zIndex: 90, backdropFilter: "blur(2px)" }} />
+      <div onClick={onClose} style={{ position: "fixed", inset: 0, background: "rgba(20,20,40,0.35)", zIndex: 90, backdropFilter: "blur(2px)" }} />
       <aside
         style={{
           position: "fixed",
@@ -74,7 +74,7 @@ export function ContactCard({
           width: "min(440px, 94vw)",
           background: CARD,
           borderLeft: BORDER,
-          boxShadow: "-24px 0 60px rgba(0,0,0,0.5)",
+          boxShadow: "-24px 0 60px rgba(20,20,40,0.18)",
           zIndex: 91,
           overflowY: "auto",
           padding: "20px 22px 40px",
@@ -113,7 +113,7 @@ export function ContactCard({
 
         {/* Quick contact actions */}
         <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr 1fr", gap: 8, marginBottom: 12 }}>
-          <a href={f.whatsapp ? `https://wa.me/${digits(f.whatsapp)}` : undefined} target="_blank" rel="noreferrer" onClick={() => f.whatsapp && patch({})} style={{ ...actBtn, background: f.whatsapp ? GREEN : FILL, color: f.whatsapp ? "#08210f" : FAINT, pointerEvents: f.whatsapp ? "auto" : "none" }}>WhatsApp</a>
+          <a href={f.whatsapp ? `https://wa.me/${digits(f.whatsapp)}` : undefined} target="_blank" rel="noreferrer" onClick={() => f.whatsapp && patch({})} style={{ ...actBtn, background: f.whatsapp ? GREEN : FILL, color: f.whatsapp ? "#fff" : FAINT, pointerEvents: f.whatsapp ? "auto" : "none" }}>WhatsApp</a>
           <a href={f.whatsapp ? `tel:${digits(f.whatsapp)}` : undefined} style={{ ...actBtn, pointerEvents: f.whatsapp ? "auto" : "none", opacity: f.whatsapp ? 1 : 0.5 }}>Call</a>
           <a href={f.email ? `mailto:${f.email}` : undefined} style={{ ...actBtn, pointerEvents: f.email ? "auto" : "none", opacity: f.email ? 1 : 0.5 }}>Email</a>
         </div>
@@ -132,7 +132,7 @@ export function ContactCard({
             const cfg = leadStatusConfig[s];
             return (
               <button key={s} onClick={() => patch({ status: s })} title={cfg.label} style={{ flex: 1, textAlign: "center", background: "transparent", border: "none", cursor: "pointer", fontFamily: "inherit" }}>
-                <div style={{ height: 26, width: 26, margin: "0 auto", borderRadius: "50%", display: "grid", placeItems: "center", fontSize: 11, fontWeight: 800, background: done ? cfg.color : FILL, color: done ? "#0b0b12" : FAINT, border: i === curIdx ? `2px solid #fff` : "2px solid transparent" }}>{i + 1}</div>
+                <div style={{ height: 26, width: 26, margin: "0 auto", borderRadius: "50%", display: "grid", placeItems: "center", fontSize: 11, fontWeight: 800, background: done ? cfg.color : FILL, color: done ? "#0b0b12" : FAINT, border: i === curIdx ? `2px solid ${INK}` : "2px solid transparent" }}>{i + 1}</div>
                 <div style={{ fontSize: 8.5, color: i === curIdx ? INK : FAINT, marginTop: 4, lineHeight: 1.15 }}>{cfg.label.split(" ")[0]}</div>
               </button>
             );
@@ -145,7 +145,7 @@ export function ContactCard({
           {SEGMENTS.map((s) => {
             const on = (f.segment ?? SEGMENTS[0].id) === s.id;
             return (
-              <button key={s.id} onClick={() => patch({ segment: s.id as Segment })} style={{ fontSize: 12, fontWeight: 700, padding: "6px 13px", borderRadius: 100, cursor: "pointer", fontFamily: "inherit", border: `1px solid ${on ? s.color : LINE}`, background: on ? `${s.color}22` : "transparent", color: on ? "#fff" : MUTED }}>{s.label}</button>
+              <button key={s.id} onClick={() => patch({ segment: s.id as Segment })} style={{ fontSize: 12, fontWeight: 700, padding: "6px 13px", borderRadius: 100, cursor: "pointer", fontFamily: "inherit", border: `1px solid ${on ? s.color : LINE}`, background: on ? `${s.color}22` : "transparent", color: on ? INK : MUTED }}>{s.label}</button>
             );
           })}
         </div>

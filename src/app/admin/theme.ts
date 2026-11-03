@@ -1,33 +1,33 @@
 import type { CSSProperties } from "react";
 
-// "Command Center" — the admin CRM's own DARK theme. Kept separate from
+// "Command Center" — the admin CRM's own LIGHT theme. Kept separate from
 // @/lib/theme (the light palette the public /circle view still uses), so
 // re-skinning the CRM never touches the marketing site.
 //
 // Violet accent for active/interactive state, a gold CTA, on a near-black
-// canvas with faint-blue undertones — modelled on the reference design.
+// white canvas — modelled on the reference design.
 
 export const ACCENT = "#8B5CF6"; // violet — active nav, links, focus
-export const ACCENT_TEXT = "#A78BFA"; // lighter violet for text/icons on dark
-export const ACCENT_TINT = "rgba(139,92,246,0.15)"; // active/hover fills
+export const ACCENT_TEXT = "#6D3FE0"; // deeper violet for text/icons on light
+export const ACCENT_TINT = "rgba(139,92,246,0.12)"; // active/hover fills
 export const GOLD = "#F3C969"; // primary CTA (Add contact, New proposal…)
-export const GREEN = "#34D399"; // won · whatsapp · positive
-export const RED = "#F87171"; // lost · overdue
-export const BLUE = "#60A5FA";
-export const VIOLET = "#A78BFA";
+export const GREEN = "#16A36A"; // won · whatsapp · positive
+export const RED = "#DC2626"; // lost · overdue
+export const BLUE = "#2F6FDE";
+export const VIOLET = "#7C5CE0";
 
-export const INK = "#ECEDF3"; // primary text
-export const MUTED = "#9B9CAB"; // secondary text
-export const FAINT = "#666881"; // tertiary text / labels
+export const INK = "#14141F"; // primary text
+export const MUTED = "#5B5D70"; // secondary text
+export const FAINT = "#8A8CA0"; // tertiary text / labels
 
-export const PAGE = "#0A0A11"; // app background
-export const CARD = "#14141E"; // card surface
-export const CARD_2 = "#1B1B28"; // slightly raised surface
-export const LINE = "rgba(255,255,255,0.08)"; // hairlines
-export const FILL = "#1C1C29"; // inputs / inset fills
+export const PAGE = "#FFFFFF"; // app background
+export const CARD = "#FFFFFF"; // card surface
+export const CARD_2 = "#F6F6FA"; // slightly raised surface
+export const LINE = "rgba(20,20,40,0.10)"; // hairlines
+export const FILL = "#F2F3F8"; // inputs / inset fills
 
 export const BORDER = `1px solid ${LINE}`;
-export const SHADOW = "0 1px 2px rgba(0,0,0,0.5), 0 18px 44px rgba(0,0,0,0.5)";
+export const SHADOW = "0 1px 2px rgba(20,20,40,0.06), 0 10px 28px rgba(20,20,40,0.07)";
 export const RADIUS = 16;
 export const SIDEBAR_W = 250;
 
@@ -64,7 +64,7 @@ export const btnS: CSSProperties = {
 };
 
 export const ghostS: CSSProperties = {
-  background: "rgba(255,255,255,0.04)",
+  background: "rgba(20,20,40,0.04)",
   border: BORDER,
   color: INK,
   padding: "9px 16px",
