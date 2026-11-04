@@ -1,6 +1,6 @@
 "use client";
 import { useEffect, useState } from "react";
-import { DAY, type Lead, type LeadStatus, type Segment } from "../types";
+import { DAY, GROUPS, type Lead, type LeadStatus, type Segment } from "../types";
 import { leadStatusConfig } from "../statuses";
 import { SEGMENTS, segmentMeta } from "../segments";
 import { BORDER, CARD, CARD_2, FAINT, FILL, GREEN, INK, LINE, MUTED, RED, labelS } from "../theme";
@@ -102,6 +102,10 @@ export function ContactCard({
             <option value="high">High priority</option>
             <option value="medium">Medium priority</option>
             <option value="low">Low priority</option>
+          </select>
+          <select value={f.group ?? ""} onChange={(e) => patch({ group: (e.target.value || undefined) as Lead["group"] })} style={selectStyle}>
+            <option value="">No group</option>
+            {GROUPS.map((g) => <option key={g.id} value={g.id}>{g.label}</option>)}
           </select>
         </div>
 

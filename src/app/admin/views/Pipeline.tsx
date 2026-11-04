@@ -4,7 +4,7 @@ import type { Crm } from "../useCrm";
 import { ContactCard } from "../components/ContactCard";
 import { BOARD_STAGES, leadStatusConfig } from "../statuses";
 import { DEFAULT_SEGMENT, SEGMENTS, segmentMeta } from "../segments";
-import { DAY, uid, type Lead, type LeadStatus } from "../types";
+import { DAY, GROUPS, uid, type Lead, type LeadGroup, type LeadStatus } from "../types";
 import { ACCENT, BORDER, CARD, CARD_2, FAINT, FILL, GREEN, INK, LINE, MUTED, btnS, ghostS, inputS, labelS } from "../theme";
 
 type SegFilter = "all" | string;
@@ -13,6 +13,8 @@ export function Pipeline({ crm }: { crm: Crm }) {
   const { leads, saveLeads, now } = crm;
   const [seg, setSeg] = useState<SegFilter>("all");
   const [q, setQ] = useState("");
+  const [group, setGroup] = useState<"all" | LeadGroup>("all");
+  const [highOnly, setHighOnly] = useState(false);
   const [tab, setTab] = useState<"pipeline" | "table" | "insights">("pipeline");
   const [selectedId, setSelectedId] = useState<string | null>(null);
 
@@ -23,9 +25,11 @@ export function Pipeline({ crm }: { crm: Crm }) {
     return pipelineLeads.filter(
       (l) =>
         (seg === "all" || segOf(l) === seg) &&
+        (group === "all" || l.group === group) &&
+        (!highOnly || l.priority === "high") &&
         (!query || `${l.name} ${l.email} ${l.business} ${l.whatsapp}`.toLowerCase().includes(query))
     );
-  }, [pipelineLeads, seg, q]);
+  }, [pipelineLeads, seg, q, group, highOnly]);
 
   const activeCount = visible.filter((l) => ["new", "contacted", "warming", "exploratory", "decision"].includes(l.status)).length;
   const segCounts: Record<string, number> = { all: pipelineLeads.length };
@@ -89,6 +93,22 @@ export function Pipeline({ crm }: { crm: Crm }) {
       </div>
 
       {/* Pipeline — kanban board */}
+      {/* Outreach filter: group + high priority */}
+      <div style={{ display: "flex", gap: 6, marginBottom: 14, flexWrap: "wrap", alignItems: "center" }}>
+        {[{ id: "all", label: "All groups" }, ...GROUPS].map((g) => {
+          const on = group === g.id;
+          const n = g.id === "all" ? pipelineLeads.length : pipelineLeads.filter((l) => l.group === g.id).length;
+          return (
+            <button key={g.id} onClick={() => setGroup(g.id as "all" | LeadGroup)} style={{ border: BORDER, background: on ? FILL : "transparent", color: on ? INK : FAINT, fontWeight: 600, fontSize: 12, padding: "6px 12px", borderRadius: 8, cursor: "pointer", fontFamily: "inherit" }}>
+              {g.label} · {n}
+            </button>
+          );
+        })}
+        <button onClick={() => setHighOnly(!highOnly)} style={{ border: `1px solid ${highOnly ? "rgba(139,92,246,0.5)" : LINE}`, background: highOnly ? "rgba(139,92,246,0.16)" : "transparent", color: highOnly ? INK : MUTED, fontWeight: 700, fontSize: 12, padding: "6px 12px", borderRadius: 100, cursor: "pointer", fontFamily: "inherit" }}>
+          ★ High priority only
+        </button>
+      </div>
+
       {tab === "pipeline" && (
         <div style={{ display: "flex", gap: 14, overflowX: "auto", paddingBottom: 12, alignItems: "flex-start" }}>
           {BOARD_STAGES.map((status) => {
@@ -155,6 +175,8 @@ function LeadCard({ lead, now, onOpen }: { lead: Lead; now: number; onOpen: () =
         <Tag label={meta.short} color={meta.color} />
         {lead.business && <Tag label="Has business" color={FAINT} />}
         {lead.rating != null && <Tag label={`★ ${lead.rating}`} color="#F3C969" />}
+        {lead.priority === "high" && <Tag label="High" color="#DC2626" />}
+        {lead.group && <Tag label={GROUPS.find((g) => g.id === lead.group)?.label ?? lead.group} color="#7C5CE0" />}
       </div>
 
       <div style={{ marginTop: 11, display: "flex", gap: 6 }} onClick={stop}>

@@ -39,10 +39,20 @@ export interface Lead {
   role?: string;
   website?: string;
   priority?: LeadPriority;
+  group?: LeadGroup;
   lastActivityAt?: number | null;
 }
 
 export type LeadPriority = "high" | "medium" | "low" | null;
+
+/** Which outreach group a lead is being considered for. */
+export type LeadGroup = "bali" | "international" | "lombok" | "health";
+export const GROUPS: { id: LeadGroup; label: string }[] = [
+  { id: "bali", label: "Bali-based" },
+  { id: "international", label: "International" },
+  { id: "lombok", label: "Lombok" },
+  { id: "health", label: "Health coaching" },
+];
 
 export interface Member {
   id: string;
