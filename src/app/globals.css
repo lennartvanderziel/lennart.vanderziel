@@ -171,6 +171,7 @@ body {
   .flex-wrap-col { flex-direction: column !important; gap: 40px !important; }
   .about-grid { grid-template-columns: 1fr !important; }
   .photo-grid { grid-template-columns: 1fr !important; }
+  .irl-grid { grid-template-columns: 1fr 1fr !important; }
 }
 
 @media (prefers-reduced-motion: reduce) {

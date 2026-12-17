@@ -1,5 +1,5 @@
 "use client";
-import { useEffect, useRef, useState } from "react";
+import { useRef, useState } from "react";
 import Image from "next/image";
 import { useLang, LanguageToggle } from "@/components/i18n";
 import ApplyModal from "@/components/ApplyModal";
@@ -13,7 +13,6 @@ const INK_MUT = "#57534c";
 
 type Member = { name: string; tag: string; img: string; pos?: string; scale?: number; note?: string };
 const members: Member[] = [
-  { name: "Brady", tag: "Travel company · 20+ years an entrepreneur", img: "/members/Brady.jpeg", pos: "center 20%" },
   { name: "Kibet", tag: "AgTech hardware · raising Series A", img: "/members/Kibet.png" },
   { name: "David", tag: "Bali real estate investment", img: "/members/David.png" },
   { name: "Demian", tag: "2× AI-run B2B SaaS", img: "/members/Demian.jpeg", scale: 1.3 },
@@ -25,27 +24,27 @@ const members: Member[] = [
 const copy = {
   en: {
     apply: "Apply",
-    applyArrow: "Apply for this cohort →",
+    applyArrow: "Apply →",
     byInvite: "By invitation only",
 
     heroTitleA: "The founders who grow fastest ",
     heroTitleB: "never do it alone",
-    heroSub: "A community of exceptional entrepreneurs, moving as a team.",
-    cohortPill: "Next Founder Circle · 6 men · Starts October 2026",
+    heroSub: "A community of founders who grow together and have the time of their lives.",
+    cohortPill: "Our current Circle of eight has one spot left",
 
     painEyebrow: "Why together is better",
-    painIntro: "What if you'd be challenged to do the uncomfortable, every single week? How much further ahead would your business be in a year?",
+    painIntro: "What if you were challenged to do the uncomfortable every week? Where would your business be in a year?",
     painAloneTitle: "Alone",
-    painAlone: ["You make the big calls alone", "Fewer opportunities reach you", "No one keeps you accountable"],
+    painAlone: ["You solve every problem yourself", "You make the big decisions alone", "You miss the best opportunities"],
     painTogetherTitle: "Together",
-    painTogether: ["You decide with a team behind you", "Opportunities in abundance", "You're held accountable"],
+    painTogether: ["Founders who've been there help you solve it", "You get honest advice before you decide", "Members bring you deals and the right people"],
 
     changeEyebrow: "What you get",
     changeTitle: "What happens when you join",
     changes: [
       { title: "Exponential growth", desc: "Normal founders grow linearly. Together we grow exponentially." },
-      { title: "Feeling supported", desc: "A real team of founders around you, who know your business." },
-      { title: "Enjoy the journey", desc: "Side quests, dinners and activities." },
+      { title: "Founder friends who inspire you", desc: "Not a network. Founders who become real friends, and grow with you in business, health and life." },
+      { title: "The time of your life", desc: "Founder trips, villa weeks, dinners and sidequests." },
     ],
 
     globalTitle: "One family, wherever you go.",
@@ -56,25 +55,39 @@ const copy = {
     selTitle: "Not a typical founder club",
     selBody: "We're not the group with the big watches, chasing the biggest car. We're conscious men who've done real inner work, matched on character and development level, not just business success. We want each other to become the best version of ourselves, in business and in life.",
 
+    irlEyebrow: "In real life",
+    irlTitle: "Not just online. Together, around the world.",
+    irlBody: "A founder dinner every month, somewhere in the world. Two in-person meetups a year with your Circle. And a few trips a year, where you also meet founders from outside your Circle.",
+    irlStats: [
+      { n: "1×", l: "founder dinner every month" },
+      { n: "2×", l: "a year in person with your Circle" },
+      { n: "6", l: "countries our members come from" },
+      { n: "Trips", l: "With the whole community: Spain, South Africa, Thailand, Bali" },
+    ],
+    irlCaps: { dinner: "Founder dinner", event: "Founder event", online: "Online Circle" } as Record<string, string>,
+    videoQuotes: [
+      "Every week the group helps me solve the exact bottleneck in my business.",
+      "Less stress, more focus, and real progress in my business and personal life within four months.",
+      "New perspectives, and being pushed to think bigger.",
+    ],
     proofEyebrow: "Proof",
     proofTitle: "The difference it made",
     videoCaption: "Zach · Member",
     videoCaptionDavid: "David · Member",
     videoCaptionKibet: "Kibet · Member",
-    testimonials: [
-      { quote: "I'd been stuck on a real estate idea for months. With the circle it became land I now own and a 14-unit project.", name: "Samer", type: "member" },
-    ],
+    testimonials: [] as { quote: string; name: string; type: string }[],
     dinnerCaps: ["Founder dinner", "Weekly online call", "Founder event"],
 
     howEyebrow: "What we do",
-    howTitle: "Your Circle is the core.",
-    howBody: "Every member joins a small Founder Circle of around six founders. Your Circle knows you inside and out and becomes your board of advisors. The Circles are connected through the wider STS community.",
-    howTime: "4 sessions a month, one hour each",
+    howTitle: "This Circle is the core.",
+    howBody: "You'll join a small Founder Circle of eight founders, who become your board of advisors.",
+    howCommunity: "And you get to know the other Circles.",
+    howTime: "With your Circle",
     howTimeSub: "per month. That's all.",
     howMonthlyLabel: "Every month, in those 4 hours",
-    howMonthly: ["Hotseats", "Expert Sessions", "Personal growth masterclasses"],
-    howExtraLabel: "Plus",
-    howExtra: ["Dinners & activities", "Growth dashboard", "Monthly 1-on-1 (optional)"],
+    howMonthly: ["Hotseats", "Expert sessions", "Personal growth masterclasses", "Growth dashboard", "1-on-1 with Lennart"],
+    howExtraLabel: "With the wider community",
+    howExtra: ["Founder dinners", "Founder trips", "Founder villas"],
 
     hostEyebrow: "Your coach",
     hostName: "Lennart van der Ziel",
@@ -84,7 +97,7 @@ const copy = {
     faqEyebrow: "FAQ",
     faqTitle: "Good questions",
     faqs: [
-      { q: "Is it online or offline?", a: "Both. Your weekly circle meets online, so you join from anywhere. Dinners, events and gatherings happen in person with the whole club." },
+      { q: "Is it online or offline?", a: "Both. Your Circle meets online, so you join from anywhere. Founder dinners, trips and villa weeks happen in person with the whole community." },
       { q: "What if I travel or don't live nearby?", a: "No problem. Members are spread across the world and circles are online, so location never gets in the way. The in-person events are a bonus, not a requirement." },
       { q: "I already have a strong network.", a: "Networks create conversations. A circle creates progress: the same people every week who know your business and hold you to your word." },
       { q: "I'm looking into a coach or mentor.", a: "This works alongside them. A coach gives one perspective. Here you get a whole circle plus weekly accountability." },
@@ -96,37 +109,37 @@ const copy = {
 
     eventEyebrow: "Our events",
     eventLook: "Bringing the members together",
-    cohortLabel: "Next Founder Circle",
-    cohortDetail: "October 2026 · 6 founders · Applications close September 30",
+    cohortLabel: "One spot left",
+    cohortDetail: "For one successful founder and team player, selected by Lennart. Start right after the selection call.",
     cohortDays: (n: number) => `${n} day${n === 1 ? "" : "s"} left to apply`,
-    finalTitle: "Ready to grow faster?",
+    finalTitle: "The best people you'll ever grow with.",
     footer: "Shoulder to Shoulder",
     fullDetails: "Full details",
   },
 
   nl: {
     apply: "Aanmelden",
-    applyArrow: "Meld je aan voor dit cohort →",
+    applyArrow: "Aanmelden →",
     byInvite: "Alleen op uitnodiging",
 
     heroTitleA: "De founders die het snelst groeien ",
     heroTitleB: "doen dat nooit alleen",
-    heroSub: "Een community van uitzonderlijke ondernemers, die samen optrekken.",
-    cohortPill: "Volgende Founder Circle · 6 mannen · Start oktober 2026",
+    heroSub: "Een community van founders die samen groeien en de tijd van hun leven hebben.",
+    cohortPill: "Nog één plek vrij in onze huidige Circle van acht",
 
     painEyebrow: "Waarom samen beter is",
-    painIntro: "Wat als je elke week wordt uitgedaagd om het ongemakkelijke te doen? Hoeveel verder zou je business zijn over een jaar?",
+    painIntro: "Wat als je elke week wordt uitgedaagd om het ongemakkelijke te doen? Waar staat je business over een jaar?",
     painAloneTitle: "Alleen",
-    painAlone: ["Je maakt de grote keuzes alleen", "Minder kansen bereiken je", "Niemand houdt je accountable"],
+    painAlone: ["Je lost elk probleem zelf op", "Je neemt de grote beslissingen alleen", "Je mist de beste kansen"],
     painTogetherTitle: "Samen",
-    painTogether: ["Je beslist met een team achter je", "Kansen in overvloed", "Je wordt accountable gehouden"],
+    painTogether: ["Founders die het al meemaakten helpen je het op te lossen", "Je krijgt eerlijk advies voordat je beslist", "Members brengen je deals en de juiste mensen"],
 
     changeEyebrow: "Wat je krijgt",
     changeTitle: "Wat er gebeurt als je meedoet",
     changes: [
       { title: "Exponentiële groei", desc: "Normale founders groeien lineair. Samen groeien we exponentieel." },
-      { title: "Gesteund voelen", desc: "Een echt team van founders om je heen, die je business kennen." },
-      { title: "Geniet van de reis", desc: "Sidequests, diners en activiteiten." },
+      { title: "Founder-vrienden die je inspireren", desc: "Geen netwerk. Founders die echte vrienden worden, en met je meegroeien in business, gezondheid en het leven." },
+      { title: "De tijd van je leven", desc: "Founder trips, villa weeks, diners en sidequests." },
     ],
 
     globalTitle: "Eén familie, waar je ook bent.",
@@ -137,25 +150,39 @@ const copy = {
     selTitle: "Geen doorsnee founderclub",
     selBody: "We zijn niet de groep met de dikke horloges, die bezig is met de grootste auto. We zijn bewuste mannen die echt innerlijk werk doen, gematcht op karakter en ontwikkelingsniveau, niet alleen op succes in business. We gunnen elkaar de beste versie van onszelf te worden, in business en in het leven.",
 
+    irlEyebrow: "In het echt",
+    irlTitle: "Niet alleen online. Samen, over de hele wereld.",
+    irlBody: "Elke maand een founder-diner, ergens in de wereld. Twee keer per jaar een fysieke meetup met je Circle. En een paar trips per jaar, waar je ook founders van buiten je Circle ontmoet.",
+    irlStats: [
+      { n: "1×", l: "founder-diner per maand" },
+      { n: "2×", l: "per jaar fysiek samen met je Circle" },
+      { n: "6", l: "landen waar onze members vandaan komen" },
+      { n: "Trips", l: "Met de hele community: Spanje, Zuid-Afrika, Thailand, Bali" },
+    ],
+    irlCaps: { dinner: "Founder-diner", event: "Founder event", online: "Online Circle" } as Record<string, string>,
+    videoQuotes: [
+      "Elke week helpt de groep me het precieze knelpunt in mijn business op te lossen.",
+      "Minder stress, meer focus, en echte vooruitgang in mijn business en privéleven binnen vier maanden.",
+      "Nieuwe perspectieven, en uitgedaagd worden om groter te denken.",
+    ],
     proofEyebrow: "Bewijs",
     proofTitle: "Het verschil dat het maakte",
     videoCaption: "Zach · Lid",
     videoCaptionDavid: "David · Lid",
     videoCaptionKibet: "Kibet · Lid",
-    testimonials: [
-      { quote: "Ik zat al maanden vast op een vastgoedidee. Met de kring werd het grond die ik nu bezit en een project van 14 units.", name: "Samer", type: "lid" },
-    ],
+    testimonials: [] as { quote: string; name: string; type: string }[],
     dinnerCaps: ["Founder-diner", "Wekelijkse online call", "Founder event"],
 
     howEyebrow: "Wat we doen",
-    howTitle: "Je Circle is de kern.",
-    howBody: "Elke member sluit aan bij een kleine Founder Circle van rond de zes founders. Je Circle kent je door en door en wordt je raad van advies. De Circles zijn verbonden via de bredere STS-community.",
-    howTime: "4 sessies per maand, elk één uur",
+    howTitle: "Deze Circle is de kern.",
+    howBody: "Je sluit aan bij een kleine Founder Circle van acht founders, die je raad van advies worden.",
+    howCommunity: "En je leert de andere Circles kennen.",
+    howTime: "Met je Circle",
     howTimeSub: "per maand. Meer is het niet.",
     howMonthlyLabel: "Elke maand, in die 4 uur",
-    howMonthly: ["Hotseats", "Expert-sessies", "Personal growth masterclasses"],
-    howExtraLabel: "Plus",
-    howExtra: ["Diners & activiteiten", "Growth dashboard", "Maandelijks 1-op-1 (optioneel)"],
+    howMonthly: ["Hotseats", "Expert-sessies", "Personal growth masterclasses", "Growth dashboard", "1-op-1 met Lennart"],
+    howExtraLabel: "Met de bredere community",
+    howExtra: ["Founder-diners", "Founder trips", "Founder villa's"],
 
     hostEyebrow: "Je coach",
     hostName: "Lennart van der Ziel",
@@ -165,7 +192,7 @@ const copy = {
     faqEyebrow: "FAQ",
     faqTitle: "Goede vragen",
     faqs: [
-      { q: "Is het online of offline?", a: "Allebei. Je wekelijkse circle is online, dus je doet vanaf overal mee. Diners, events en gatherings zijn in het echt, met de hele club." },
+      { q: "Is het online of offline?", a: "Allebei. Je Circle komt online samen, dus je doet vanaf overal mee. Founder-diners, trips en villa weeks zijn in het echt, met de hele community." },
       { q: "Wat als ik reis of niet in de buurt woon?", a: "Geen probleem. Members zitten over de hele wereld en circles zijn online, dus locatie zit nooit in de weg. De events in het echt zijn een bonus, geen vereiste." },
       { q: "Ik heb al een sterk netwerk.", a: "Netwerken leveren gesprekken op. Een kring levert progressie op: dezelfde mensen elke week die je business kennen en je aan je woord houden." },
       { q: "Ik denk ook aan een coach of mentor.", a: "Dit werkt daarnaast. Een coach geeft één perspectief. Hier krijg je een hele kring plus wekelijkse accountability." },
@@ -177,10 +204,10 @@ const copy = {
 
     eventEyebrow: "Onze events",
     eventLook: "De members samenbrengen",
-    cohortLabel: "Volgende Founder Circle",
-    cohortDetail: "Oktober 2026 · 6 founders · Aanmeldingen sluiten 30 september",
+    cohortLabel: "Nog één plek vrij",
+    cohortDetail: "Voor één succesvolle founder en teamplayer, geselecteerd door Lennart. Start direct na het selectiegesprek.",
     cohortDays: (n: number) => `Nog ${n} dag${n === 1 ? "" : "en"} om je aan te melden`,
-    finalTitle: "Klaar om sneller te groeien?",
+    finalTitle: "De beste mensen om mee te groeien.",
     footer: "Shoulder to Shoulder",
     fullDetails: "Alle details",
   },
@@ -194,12 +221,6 @@ export default function Join() {
   const [applyOpen, setApplyOpen] = useState(false);
   const scroller = useRef<HTMLDivElement>(null);
   const scrollMembers = (dir: number) => scroller.current?.scrollBy({ left: dir * 360, behavior: "smooth" });
-
-  const [daysLeft, setDaysLeft] = useState<number | null>(null);
-  useEffect(() => {
-    const deadline = new Date("2026-09-30T23:59:59+02:00").getTime();
-    setDaysLeft(Math.max(Math.ceil((deadline - Date.now()) / 86400000), 0));
-  }, []);
 
   function book() {
     setApplyOpen(true);
@@ -252,7 +273,7 @@ export default function Join() {
             <span style={{ fontSize: 12.5, fontWeight: 700, color: "#fff" }}>{t.cohortPill}</span>
           </div>
           <div style={{ display: "flex", alignItems: "center", gap: 16, flexWrap: "wrap" }}>
-            <button onClick={book} className="btn-light" style={btnLight({ padding: "17px 34px", fontSize: 16 })}>{t.applyArrow}</button>
+            <button onClick={book} className="btn-light" style={btnLight({ padding: "13px 26px", fontSize: 15 })}>{t.applyArrow}</button>
           </div>
         </div>
       </header>
@@ -308,17 +329,57 @@ export default function Join() {
         </div>
       </section>
 
-      {/* EXPERIENCE PHOTOS */}
-      <section style={{ background: "#fff", padding: "0 24px 88px" }}>
-        <div className="photo-grid" style={{ maxWidth: 1000, margin: "0 auto", display: "grid", gridTemplateColumns: "1fr 1fr 1fr", gap: 10 }}>
-          {[{ src: "/dinner.jpg" }, { src: "/session-meet.jpg" }, { src: "/event-group.jpg" }].map((p, i) => (
-            <div key={p.src} className="photo-zoom" style={{ position: "relative", aspectRatio: "1/1", borderRadius: 12, overflow: "hidden" }}>
-              <Image src={p.src} alt={t.dinnerCaps[i]} fill className="photo-grade" style={{ objectFit: "cover" }} />
-              <div style={{ position: "absolute", left: 0, right: 0, bottom: 0, padding: "18px 14px 10px", background: "linear-gradient(to top, rgba(10,9,7,0.75), transparent)" }}>
-                <span style={{ fontSize: 11.5, fontWeight: 700, color: "#fff", letterSpacing: "0.02em" }}>{t.dinnerCaps[i]}</span>
+      {/* IN REAL LIFE (cream) */}
+      <section style={{ background: "#f4f1ea", padding: SEC }}>
+        <div style={{ maxWidth: 1000, margin: "0 auto" }}>
+          <div style={{ textAlign: "center", maxWidth: 680, margin: "0 auto 34px" }}>
+            <span style={eyebrowS}>{t.irlEyebrow}</span>
+            <h2 style={h2(false)}>{t.irlTitle}</h2>
+            <p style={{ marginTop: 16, fontSize: 17, lineHeight: 1.65, color: INK_MUT }}>{t.irlBody}</p>
+          </div>
+          <div className="grid-auto" style={{ display: "grid", gridTemplateColumns: "repeat(4,1fr)", gap: 12, marginBottom: 28 }}>
+            {t.irlStats.map((st) => (
+              <div key={st.l} style={{ background: "#fff", border: "1px solid rgba(0,0,0,0.06)", borderRadius: 14, padding: "18px 20px", textAlign: "center" }}>
+                <p style={{ fontSize: 26, fontWeight: 800, color: ACCENT, letterSpacing: "-0.02em" }}>{st.n}</p>
+                <p style={{ marginTop: 4, fontSize: 14, fontWeight: 600, color: INK_MUT, lineHeight: 1.4 }}>{st.l}</p>
               </div>
-            </div>
-          ))}
+            ))}
+          </div>
+          <div className="irl-grid" style={{ display: "grid", gridTemplateColumns: "repeat(3,1fr)", gap: 10 }}>
+            {[{ src: "/dinner.jpg", cap: "dinner" }, { src: "/sts/dinner.jpg", cap: "dinner" }, { src: "/sts/event.jpg", cap: "event" }, { src: "/event-group.jpg", cap: "event" }, { src: "/sts/ig-33.jpg", cap: "event" }, { src: "/session-meet.jpg", cap: "online" }].map((ph) => (
+              <div key={ph.src} className="photo-zoom" style={{ position: "relative", aspectRatio: "1/1", borderRadius: 12, overflow: "hidden" }}>
+                <Image src={ph.src} alt={t.irlCaps[ph.cap]} fill className="photo-grade" style={{ objectFit: "cover" }} />
+                <div style={{ position: "absolute", left: 0, right: 0, bottom: 0, padding: "18px 14px 10px", background: "linear-gradient(to top, rgba(10,9,7,0.75), transparent)" }}>
+                  <span style={{ fontSize: 11.5, fontWeight: 700, color: "#fff", letterSpacing: "0.02em" }}>{t.irlCaps[ph.cap]}</span>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* OUR EVENTS (white) */}
+      <section style={{ background: "#fff", color: INK, padding: SEC }}>
+        <div style={{ textAlign: "center", marginBottom: 26 }}>
+          <span style={eyebrowS}>{t.eventEyebrow}</span>
+          <h2 style={h2(false)}>{t.eventLook}</h2>
+        </div>
+        <div style={{ maxWidth: 360, margin: "0 auto" }}>
+          <div style={{ position: "relative", width: "100%", aspectRatio: "9/16", borderRadius: 18, overflow: "hidden", border: "1px solid rgba(0,0,0,0.1)", background: "#000" }}>
+            {eventPlaying ? (
+              // eslint-disable-next-line jsx-a11y/media-has-caption
+              <video src="/event.mp4" autoPlay controls playsInline style={{ position: "absolute", inset: 0, width: "100%", height: "100%", objectFit: "cover", background: "#000" }} />
+            ) : (
+              <button onClick={() => setEventPlaying(true)} aria-label="Play event video" style={{ position: "absolute", inset: 0, padding: 0, border: "none", background: "none", cursor: "pointer" }}>
+                <Image src="/event-live.jpg" alt="An STS event" fill className="photo-grade" style={{ objectFit: "cover" }} />
+                <span style={{ position: "absolute", left: 0, right: 0, bottom: "16%", display: "flex", alignItems: "center", justifyContent: "center" }}>
+                  <span style={{ width: 66, height: 66, borderRadius: "50%", background: "rgba(255,255,255,0.94)", display: "flex", alignItems: "center", justifyContent: "center", boxShadow: "0 6px 20px rgba(0,0,0,0.4)" }}>
+                    <span style={{ marginLeft: 5, borderStyle: "solid", borderWidth: "11px 0 11px 18px", borderColor: `transparent transparent transparent ${INK}` }} />
+                  </span>
+                </span>
+              </button>
+            )}
+          </div>
         </div>
       </section>
 
@@ -352,12 +413,34 @@ export default function Join() {
         </div>
       </section>
 
-      {/* PROOF */}
-      <section style={{ background: "#fff", color: INK, padding: SEC }}>
+      {/* WHAT WE DO (white) */}
+      <section style={{ background: "#fff", color: INK, padding: "88px 24px" }}>
         <div style={{ maxWidth: 1000, margin: "0 auto" }}>
-          <Head eye={t.proofEyebrow} title={t.proofTitle} dark={false} center />
+          <Head eye={t.howEyebrow} title={t.howTitle} dark={false} center />
+          <p style={{ marginTop: -16, marginBottom: 40, maxWidth: 640, marginLeft: "auto", marginRight: "auto", textAlign: "center", fontSize: 16.5, lineHeight: 1.65, color: INK_MUT }}>{t.howBody}</p>
+          <p style={{ textAlign: "center", margin: "0 0 24px", fontSize: 20, fontWeight: 800, color: ACCENT }}>{t.howTime}</p>
+          <div style={{ display: "flex", flexWrap: "wrap", justifyContent: "center", gap: 12 }}>
+            {t.howMonthly.map((label) => (
+              <span key={label} style={{ fontSize: 15, fontWeight: 800, color: INK, background: "#f4f1ea", border: "1px solid rgba(0,0,0,0.08)", borderRadius: 100, padding: "13px 24px" }}>{label}</span>
+            ))}
+          </div>
+          <p style={{ textAlign: "center", margin: "40px 0 6px", fontSize: 20, fontWeight: 800, color: ACCENT }}>{t.howExtraLabel}</p>
+          <p style={{ textAlign: "center", margin: "0 auto 22px", maxWidth: 560, fontSize: 15.5, lineHeight: 1.6, color: INK_MUT }}>{t.howCommunity}</p>
+          <div style={{ display: "flex", flexWrap: "wrap", justifyContent: "center", gap: 12 }}>
+            {t.howExtra.map((label) => (
+              <span key={label} style={{ fontSize: 15, fontWeight: 800, color: INK, background: "#f4f1ea", border: "1px solid rgba(0,0,0,0.08)", borderRadius: 100, padding: "13px 24px" }}>{label}</span>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* PROOF (black) */}
+      <section style={{ background: "#0f0e0b", color: "#f0ece4", padding: SEC }}>
+        <div style={{ maxWidth: 1000, margin: "0 auto" }}>
+          <Head eye={t.proofEyebrow} title={t.proofTitle} dark center />
           <div style={{ display: "flex", flexWrap: "wrap", gap: 24, justifyContent: "center", alignItems: "flex-start", margin: "0 auto 26px" }}>
             <div style={{ flex: "0 1 300px", maxWidth: 300 }}>
+              <p style={{ minHeight: 66, fontSize: 15.5, lineHeight: 1.4, fontWeight: 700, color: "#fff", textAlign: "center", marginBottom: 12 }}>“{t.videoQuotes[0]}”</p>
               <div style={{ ...mediaBox, aspectRatio: "9/16" }}>
                 <video src="/zachreview.mp4" controls playsInline preload="metadata" style={{ position: "absolute", inset: 0, width: "100%", height: "100%", objectFit: "cover", background: "#000" }}>
                   <track kind="subtitles" src="/zachreview.en.vtt" srcLang="en" label="English" default />
@@ -366,6 +449,7 @@ export default function Join() {
               <p style={{ textAlign: "center", fontSize: 12.5, fontWeight: 700, color: ACCENT, letterSpacing: "0.06em", textTransform: "uppercase", marginTop: 10 }}>{t.videoCaption}</p>
             </div>
             <div style={{ flex: "0 1 300px", maxWidth: 300 }}>
+              <p style={{ minHeight: 66, fontSize: 15.5, lineHeight: 1.4, fontWeight: 700, color: "#fff", textAlign: "center", marginBottom: 12 }}>“{t.videoQuotes[1]}”</p>
               <div style={{ ...mediaBox, aspectRatio: "9/16" }}>
                 <video src="/davidreview.mp4" controls playsInline preload="metadata" style={{ position: "absolute", inset: 0, width: "100%", height: "100%", objectFit: "cover", background: "#000" }}>
                   <track kind="subtitles" src="/davidreview.en.vtt" srcLang="en" label="English" default />
@@ -374,6 +458,7 @@ export default function Join() {
               <p style={{ textAlign: "center", fontSize: 12.5, fontWeight: 700, color: ACCENT, letterSpacing: "0.06em", textTransform: "uppercase", marginTop: 10 }}>{t.videoCaptionDavid}</p>
             </div>
             <div style={{ flex: "0 1 300px", maxWidth: 300 }}>
+              <p style={{ minHeight: 66, fontSize: 15.5, lineHeight: 1.4, fontWeight: 700, color: "#fff", textAlign: "center", marginBottom: 12 }}>“{t.videoQuotes[2]}”</p>
               <div style={{ ...mediaBox, aspectRatio: "9/16" }}>
                 <video src="/kibetreview.mp4" controls playsInline preload="metadata" style={{ position: "absolute", inset: 0, width: "100%", height: "100%", objectFit: "cover", background: "#000" }}>
                   <track kind="subtitles" src="/kibetreview.en.vtt" srcLang="en" label="English" default />
@@ -397,28 +482,8 @@ export default function Join() {
         </div>
       </section>
 
-      {/* WHAT WE DO (black) */}
-      <section style={{ background: "#0f0e0b", padding: "88px 24px", borderTop: "1px solid rgba(255,255,255,0.06)" }}>
-        <div style={{ maxWidth: 1000, margin: "0 auto" }}>
-          <Head eye={t.howEyebrow} title={t.howTitle} dark center />
-          <p style={{ marginTop: -16, marginBottom: 40, maxWidth: 640, marginLeft: "auto", marginRight: "auto", textAlign: "center", fontSize: 16.5, lineHeight: 1.65, color: MUT_SOFT }}>{t.howBody}</p>
-          <p style={{ textAlign: "center", margin: "0 0 24px", fontSize: 20, fontWeight: 800, color: ACCENT }}>{t.howTime}</p>
-          <div style={{ display: "flex", flexWrap: "wrap", justifyContent: "center", gap: 12 }}>
-            {t.howMonthly.map((label) => (
-              <span key={label} style={{ fontSize: 15, fontWeight: 800, color: "#fff", background: "rgba(255,255,255,0.06)", border: "1px solid rgba(255,255,255,0.14)", borderRadius: 100, padding: "13px 24px" }}>{label}</span>
-            ))}
-          </div>
-          <div style={{ marginTop: 22, display: "flex", flexWrap: "wrap", justifyContent: "center", alignItems: "center", gap: 10 }}>
-            <span style={{ fontSize: 12.5, fontWeight: 700, color: MUT, textTransform: "uppercase", letterSpacing: "0.1em" }}>{t.howExtraLabel}</span>
-            {t.howExtra.map((label) => (
-              <span key={label} style={{ fontSize: 13.5, fontWeight: 600, color: MUT_SOFT, background: "rgba(255,255,255,0.04)", border: "1px solid rgba(255,255,255,0.1)", borderRadius: 100, padding: "8px 16px" }}>{label}</span>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* SELECTION (white) */}
-      <section style={{ background: "#fff", color: INK, padding: SEC }}>
+      {/* SELECTION (cream) */}
+      <section style={{ background: "#f4f1ea", color: INK, padding: SEC }}>
         <div style={{ maxWidth: 720, margin: "0 auto", textAlign: "center" }}>
           <span style={eyebrowS}>{t.selEyebrow}</span>
           <h2 style={h2(false)}>{t.selTitle}</h2>
@@ -447,60 +512,32 @@ export default function Join() {
         </div>
       </section>
 
-      {/* OUR EVENTS (white) */}
-      <section style={{ background: "#fff", color: INK, padding: "64px 24px 88px" }}>
-        <div style={{ textAlign: "center", marginBottom: 26 }}>
-          <span style={eyebrowS}>{t.eventEyebrow}</span>
-          <h2 style={h2(false)}>{t.eventLook}</h2>
-        </div>
-        <div style={{ maxWidth: 360, margin: "0 auto" }}>
-          <div style={{ position: "relative", width: "100%", aspectRatio: "9/16", borderRadius: 18, overflow: "hidden", border: "1px solid rgba(0,0,0,0.1)", background: "#000" }}>
-            {eventPlaying ? (
-              // eslint-disable-next-line jsx-a11y/media-has-caption
-              <video src="/event.mp4" autoPlay controls playsInline style={{ position: "absolute", inset: 0, width: "100%", height: "100%", objectFit: "cover", background: "#000" }} />
-            ) : (
-              <button onClick={() => setEventPlaying(true)} aria-label="Play event video" style={{ position: "absolute", inset: 0, padding: 0, border: "none", background: "none", cursor: "pointer" }}>
-                <Image src="/event-live.jpg" alt="An STS event" fill className="photo-grade" style={{ objectFit: "cover" }} />
-                <span style={{ position: "absolute", left: 0, right: 0, bottom: "16%", display: "flex", alignItems: "center", justifyContent: "center" }}>
-                  <span style={{ width: 66, height: 66, borderRadius: "50%", background: "rgba(255,255,255,0.94)", display: "flex", alignItems: "center", justifyContent: "center", boxShadow: "0 6px 20px rgba(0,0,0,0.4)" }}>
-                    <span style={{ marginLeft: 5, borderStyle: "solid", borderWidth: "11px 0 11px 18px", borderColor: `transparent transparent transparent ${INK}` }} />
-                  </span>
-                </span>
-              </button>
-            )}
-          </div>
-        </div>
-      </section>
-
-      {/* FAQ (black) */}
-      <section style={{ background: "#0f0e0b", color: "#f0ece4", padding: SEC }}>
+      {/* FAQ (cream) */}
+      <section style={{ background: "#f4f1ea", color: INK, padding: SEC }}>
         <div style={{ maxWidth: 680, margin: "0 auto" }}>
-          <Head eye={t.faqEyebrow} title={t.faqTitle} dark center />
+          <Head eye={t.faqEyebrow} title={t.faqTitle} dark={false} center />
           {t.faqs.map((f, i) => (
-            <div key={i} style={{ borderBottom: "1px solid rgba(255,255,255,0.12)" }}>
+            <div key={i} style={{ borderBottom: "1px solid rgba(0,0,0,0.12)" }}>
               <button onClick={() => setOpenFaq(openFaq === i ? null : i)} style={{ width: "100%", background: "none", border: "none", cursor: "pointer", display: "flex", alignItems: "center", justifyContent: "space-between", gap: 20, padding: "20px 4px", textAlign: "left", fontFamily: "inherit" }}>
-                <span style={{ fontSize: 16.5, fontWeight: 700, color: "#fff" }}>{f.q}</span>
-                <span style={{ flex: "0 0 auto", width: 27, height: 27, borderRadius: "50%", border: "1px solid rgba(255,255,255,0.25)", display: "flex", alignItems: "center", justifyContent: "center", fontSize: 17, color: ACCENT, fontWeight: 600 }}>{openFaq === i ? "–" : "+"}</span>
+                <span style={{ fontSize: 16.5, fontWeight: 700, color: INK }}>{f.q}</span>
+                <span style={{ flex: "0 0 auto", width: 27, height: 27, borderRadius: "50%", border: "1px solid rgba(0,0,0,0.2)", display: "flex", alignItems: "center", justifyContent: "center", fontSize: 17, color: ACCENT, fontWeight: 600 }}>{openFaq === i ? "–" : "+"}</span>
               </button>
-              {openFaq === i && <p style={{ padding: "0 4px 20px", maxWidth: 600, fontSize: 15.5, lineHeight: 1.55, color: MUT_SOFT }}>{f.a}</p>}
+              {openFaq === i && <p style={{ padding: "0 4px 20px", maxWidth: 600, fontSize: 15.5, lineHeight: 1.55, color: INK_MUT }}>{f.a}</p>}
             </div>
           ))}
         </div>
       </section>
 
-      {/* FINAL CTA (white) */}
-      <section id="book" style={{ background: "#fff", padding: 0 }}>
+      {/* FINAL CTA (black) */}
+      <section id="book" style={{ background: "#0f0e0b", padding: 0 }}>
         <div style={{ maxWidth: 620, margin: "0 auto", padding: "80px 24px 92px", textAlign: "center" }}>
-          <div style={{ display: "inline-flex", flexDirection: "column", alignItems: "center", gap: 6, background: "rgba(232,116,43,0.07)", border: `1px solid ${ACCENT}`, borderRadius: 16, padding: "14px 26px", marginBottom: 30 }}>
+          <div style={{ display: "inline-flex", flexDirection: "column", alignItems: "center", gap: 6, background: "rgba(232,116,43,0.12)", border: `1px solid ${ACCENT}`, borderRadius: 16, padding: "14px 26px", marginBottom: 30 }}>
             <span style={{ fontSize: 12, fontWeight: 800, letterSpacing: "0.14em", textTransform: "uppercase", color: ACCENT }}>{t.cohortLabel}</span>
-            <span style={{ fontSize: 15, fontWeight: 700, color: INK }}>{t.cohortDetail}</span>
-            {daysLeft !== null && daysLeft > 0 && (
-              <span style={{ fontSize: 13, fontWeight: 600, color: INK_MUT }}>{t.cohortDays(daysLeft)}</span>
-            )}
+            <span style={{ fontSize: 15, fontWeight: 700, color: "#fff" }}>{t.cohortDetail}</span>
           </div>
-          <h2 style={{ fontSize: "clamp(30px,4.4vw,48px)", fontWeight: 800, lineHeight: 1.08, letterSpacing: "-0.03em", color: INK }}>{t.finalTitle}</h2>
+          <h2 style={{ fontSize: "clamp(30px,4.4vw,48px)", fontWeight: 800, lineHeight: 1.08, letterSpacing: "-0.03em", color: "#fff" }}>{t.finalTitle}</h2>
           <div style={{ marginTop: 30, display: "flex", flexDirection: "column", alignItems: "center", gap: 12 }}>
-            <button onClick={book} className="btn-primary" style={{ color: "#fff", background: ACCENT, padding: "17px 34px", borderRadius: 100, fontSize: 16, fontWeight: 700, cursor: "pointer", border: "none", fontFamily: "inherit" }}>{t.applyArrow}</button>
+            <button onClick={book} className="btn-primary" style={{ color: "#fff", background: ACCENT, padding: "13px 26px", borderRadius: 100, fontSize: 15, fontWeight: 700, cursor: "pointer", border: "none", fontFamily: "inherit" }}>{t.applyArrow}</button>
           </div>
         </div>
       </section>
