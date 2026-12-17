@@ -90,6 +90,7 @@ export default function ApplicationForm() {
           contribution: data.contribution,
           whyNow: data.whyNow,
           source: data.source,
+          page: window.location.pathname,
           company_website: hp, // honeypot, bots fill this, humans never do
         }),
       });

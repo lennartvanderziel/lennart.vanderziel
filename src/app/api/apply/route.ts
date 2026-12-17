@@ -9,6 +9,15 @@ import { getSupabase } from "@/lib/supabaseServer";
 const SITE = "https://www.lennartvanderziel.com";
 const NOTIFY_TO = "contact@lennartvanderziel.com";
 
+// Which landing page the applicant came from. Only known pages get a label, so
+// the public endpoint can't write arbitrary text here.
+const PAGE_LABELS: Record<string, string> = {
+  "/shouldertoshoulder": "STS current Circle (/shouldertoshoulder)",
+  "/sts": "STS mixed (/sts)",
+  "/ecom": "STS Ecom (/ecom)",
+  "/shoulder-to-shoulder": "STS main page (/shoulder-to-shoulder)",
+};
+
 export function signId(id: string): string {
   return createHmac("sha256", process.env.APPROVE_SECRET || "sts-dev-secret")
     .update(id)
@@ -72,6 +81,9 @@ export async function POST(req: Request) {
     return NextResponse.json({ ok: false, error: "Name and a valid email are required" }, { status: 400 });
   }
 
+  const pagePath = String(b.page || "").replace(/\/+$/, "");
+  const pageLabel = Object.hasOwn(PAGE_LABELS, pagePath) ? PAGE_LABELS[pagePath] : "";
+
   const id = randomUUID();
   const now = Date.now();
   const lead = {
@@ -82,7 +94,7 @@ export async function POST(req: Request) {
     instagram: (b.instagram || "").trim(),
     business: (b.business || "").trim(),
     revenue: (b.revenue || "").trim(),
-    source: (flaggedAsSpam ? "⚠️ Flagged (honeypot), " : "") + (b.source || "Landing page").trim(),
+    source: (flaggedAsSpam ? "⚠️ Flagged (honeypot), " : "") + [pageLabel, (b.source || "Landing page").trim()].filter(Boolean).join(" · via: "),
     segment: "shoulder_to_shoulder",
     status: "new",
     notes: [
@@ -120,11 +132,11 @@ export async function POST(req: Request) {
   const row = (k: string, v: string) => (v ? `<tr><td style="padding:4px 12px 4px 0;color:#888">${k}</td><td style="padding:4px 0"><strong>${v}</strong></td></tr>` : "");
   await sendEmail(
     NOTIFY_TO,
-    `New STS application, ${name}`,
+    `New application${pageLabel ? `, ${pageLabel}` : ""}, ${name}`,
     `<div style="font-family:system-ui,sans-serif;font-size:14px;color:#15130f">
       <h2 style="margin:0 0 12px">New application</h2>
       <table style="border-collapse:collapse">
-        ${row("Name", name)}${row("Email", email)}${row("WhatsApp", lead.whatsapp)}
+        ${row("Page", pageLabel)}${row("Name", name)}${row("Email", email)}${row("WhatsApp", lead.whatsapp)}
         ${row("Instagram", lead.instagram)}${row("Business", lead.business)}${row("Revenue", lead.revenue)}
         ${row("Source", lead.source)}
       </table>
@@ -135,7 +147,7 @@ export async function POST(req: Request) {
       <p style="margin:14px 0 0;color:#888;font-size:12px">This lead is now in your CRM pipeline (Shoulder to Shoulder · New).</p>
     </div>`,
     {
-      Name: name, Email: email, WhatsApp: lead.whatsapp, Instagram: lead.instagram,
+      Page: pageLabel, Name: name, Email: email, WhatsApp: lead.whatsapp, Instagram: lead.instagram,
       Business: lead.business, Revenue: lead.revenue, Source: lead.source,
       Notes: lead.notes, "Approve & send call link": approveUrl,
     }

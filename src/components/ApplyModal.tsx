@@ -129,7 +129,7 @@ export default function ApplyModal({ open, onClose }: { open: boolean; onClose: 
       const res = await fetch("/api/apply", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ ...d, hp_field_sts: hp }),
+        body: JSON.stringify({ ...d, page: window.location.pathname, hp_field_sts: hp }),
       });
       const j = await res.json().catch(() => ({ ok: false }));
       setStatus(j.ok ? "done" : "error");

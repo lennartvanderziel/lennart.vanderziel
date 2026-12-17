@@ -4,7 +4,7 @@ export const metadata: Metadata = {
   title: "STS · Founder Circles",
   description:
     "A private circle of entrepreneurs growing exponentially, together. Next Founder Circle starts January 2027. By application only.",
-  robots: { index: false, follow: false },
+  alternates: { canonical: "https://www.lennartvanderziel.com/sts" },
   openGraph: {
     title: "STS · Founder Circles",
     description: "A private circle of entrepreneurs growing exponentially, together. By application only.",

@@ -3,8 +3,8 @@ import type { Metadata } from "next";
 export const metadata: Metadata = {
   title: "Shoulder to Shoulder · By Invitation",
   description:
-    "You've met the room. Book your selection call and discover whether Shoulder to Shoulder is the right circle for you.",
-  robots: { index: false, follow: false },
+    "A private circle of founders who grow together and have the time of their lives. By application only.",
+  alternates: { canonical: "https://www.lennartvanderziel.com/shouldertoshoulder" },
   openGraph: {
     title: "Shoulder to Shoulder · By Invitation",
     description: "A private circle of founders growing exponentially, together. By application only.",

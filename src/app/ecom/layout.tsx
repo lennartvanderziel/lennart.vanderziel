@@ -4,7 +4,7 @@ export const metadata: Metadata = {
   title: "Shoulder to Shoulder · Ecom Founder Circle",
   description:
     "A private circle of ecom founders growing exponentially, together. Next Ecom Founder Circle starts January 2027. By application only.",
-  robots: { index: false, follow: false },
+  alternates: { canonical: "https://www.lennartvanderziel.com/ecom" },
   openGraph: {
     title: "Shoulder to Shoulder · Ecom Founder Circle",
     description: "A private circle of ecom founders growing exponentially, together. By application only.",
